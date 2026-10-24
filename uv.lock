@@ -2585,7 +2585,7 @@ wheels = [
 
 [[package]]
 name = "vsreval"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "decord" },
@@ -2613,14 +2613,14 @@ requires-dist = [
     { name = "decord" },
     { name = "einops" },
     { name = "imageio" },
-    { name = "imageio-ffmpeg", specifier = ">=0.6,<0.7" },
+    { name = "imageio-ffmpeg", specifier = ">=0.6" },
     { name = "numpy", specifier = ">=1.26,<2" },
-    { name = "opencv-python-headless", specifier = ">=4.11,<4.12" },
+    { name = "opencv-python-headless", specifier = ">=4.11" },
     { name = "pyiqa", specifier = ">=0.1.16" },
     { name = "setuptools", specifier = "<82" },
     { name = "timm", specifier = ">=0.9" },
-    { name = "torch", specifier = ">=2.6,<2.7", index = "https://download.pytorch.org/whl/cu124" },
-    { name = "torchvision", specifier = ">=0.21,<0.22", index = "https://download.pytorch.org/whl/cu124" },
+    { name = "torch", specifier = ">=2.6", index = "https://download.pytorch.org/whl/cu124" },
+    { name = "torchvision", specifier = ">=0.21", index = "https://download.pytorch.org/whl/cu124" },
     { name = "tqdm" },
 ]
 
