@@ -6,16 +6,14 @@ import random
 from functools import lru_cache
 
 import cv2
-import decord
 import numpy as np
 import torch
 import torchvision
-from decord import VideoReader, cpu, gpu
 from tqdm import tqdm
 
-random.seed(42)
+from vsreval.video import frame_count, read_frames_at
 
-decord.bridge.set_bridge("torch")
+random.seed(42)
 
 
 def get_spatial_fragments(
@@ -230,18 +228,17 @@ def spatial_temporal_view_decomposition(
     video_path, sample_types, samplers, is_train=False, augment=False,
 ):
     video = {}
-    decord.bridge.set_bridge("torch")
-    vreader = VideoReader(video_path)
+    num_frames = frame_count(video_path)
     ### Avoid duplicated video decoding!!! Important!!!!
     all_frame_inds = []
     frame_inds = {}
     for stype in samplers:
-        frame_inds[stype] = samplers[stype](len(vreader), is_train)
+        frame_inds[stype] = samplers[stype](num_frames, is_train)
         all_frame_inds.append(frame_inds[stype])
 
     ### Each frame is only decoded one time!!!
     all_frame_inds = np.concatenate(all_frame_inds, 0)
-    frame_dict = {idx: vreader[idx] for idx in np.unique(all_frame_inds)}
+    frame_dict = read_frames_at(video_path, np.unique(all_frame_inds))
 
     for stype in samplers:
         imgs = [frame_dict[idx] for idx in frame_inds[stype]]

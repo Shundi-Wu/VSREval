@@ -334,18 +334,6 @@ wheels = [
 ]
 
 [[package]]
-name = "decord"
-version = "0.6.0"
-source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple" }
-dependencies = [
-    { name = "numpy" },
-]
-wheels = [
-    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/11/79/936af42edf90a7bd4e41a6cac89c913d4b47fa48a26b042d5129a9242ee3/decord-0.6.0-py3-none-manylinux2010_x86_64.whl", hash = "sha256:51997f20be8958e23b7c4061ba45d0efcd86bffd5fe81c695d0befee0d442976", size = 13602299, upload-time = "2021-06-14T21:30:55.486Z" },
-    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/6c/be/e15b5b866da452e62635a7b27513f31cb581fa2ea9cc9b768b535d62a955/decord-0.6.0-py3-none-win_amd64.whl", hash = "sha256:02665d7c4f1193a330205a791bc128f7e108eb6ae5b67144437a02f700943bad", size = 24733380, upload-time = "2021-06-14T21:30:57.766Z" },
-]
-
-[[package]]
 name = "dill"
 version = "0.4.1"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple" }
@@ -2588,7 +2576,6 @@ name = "vsreval"
 version = "0.1.1"
 source = { editable = "." }
 dependencies = [
-    { name = "decord" },
     { name = "einops" },
     { name = "imageio", version = "2.38.0", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple" }, marker = "python_full_version < '3.11'" },
     { name = "imageio", version = "2.38.1", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple" }, marker = "python_full_version >= '3.11'" },
@@ -2610,11 +2597,10 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "decord" },
     { name = "einops" },
     { name = "imageio" },
     { name = "imageio-ffmpeg", specifier = ">=0.6" },
-    { name = "numpy", specifier = ">=1.26,<2" },
+    { name = "numpy", specifier = ">=1.26" },
     { name = "opencv-python-headless", specifier = ">=4.11" },
     { name = "pyiqa", specifier = ">=0.1.16" },
     { name = "setuptools", specifier = "<82" },

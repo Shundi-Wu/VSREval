@@ -3,9 +3,11 @@ import json
 import cv2
 import imageio.v2 as imageio
 import numpy as np
+import pytest
+import torch
 
 from vsreval.runner import PROTOCOL, evaluate
-from vsreval.video import canonicalize, probe, read_frames, read_uint8
+from vsreval.video import canonicalize, frame_count, probe, read_frames, read_frames_at, read_uint8
 
 
 def _frames(n=4, h=32, w=48, seed=0):
@@ -96,3 +98,15 @@ def test_evaluate_records_inputs_and_recomputes_outdated_results(tmp_path, capsy
     stored.update(protocol="an-earlier-protocol", average=-1.0)  # a result of an earlier protocol must not be reused
     (out / "psnr.json").write_text(json.dumps(stored))
     assert evaluate(tmp_path / "pred", tmp_path / "gt", ["psnr"], out, device="cpu")["average"]["psnr"] > 0
+
+
+def test_read_frames_at_returns_the_requested_frames(tmp_path):
+    video = _write_video(tmp_path / "v.mp4", _frames(n=9), "yuv444p", "-crf", "0")
+    assert frame_count(video) == 9
+    full = read_uint8(video)
+    got = read_frames_at(video, [7, 0, 7, 3])
+    assert sorted(got) == [0, 3, 7]
+    for k, f in got.items():
+        assert f.dtype == torch.uint8 and tuple(f.shape) == full[k].shape and (f.numpy() == full[k]).all()
+    with pytest.raises(ValueError):
+        read_frames_at(video, [9])

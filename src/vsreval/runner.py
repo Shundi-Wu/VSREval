@@ -19,7 +19,7 @@ PROTOCOL = "vsreval-v1"  # every input is converted to libx264 / yuv444p / lossl
 
 def _versions() -> dict[str, str]:
     out = {"vsreval": __version__}
-    for pkg in ("torch", "numpy", "decord", "pyiqa", "opencv-python-headless", "timm"):
+    for pkg in ("torch", "numpy", "pyiqa", "opencv-python-headless", "timm"):
         try:
             out[pkg] = metadata.version(pkg)
         except metadata.PackageNotFoundError:

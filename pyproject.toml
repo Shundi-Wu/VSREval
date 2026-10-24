@@ -21,15 +21,14 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Image Processing",
 ]
 dependencies = [
-  # lower bounds are the versions the scores were produced with, there are no upper bounds (except numpy, below); `uv sync` in a clone
-  # installs exactly those through uv.lock, and every result file records the versions it was computed with
+  # lower bounds are the versions the scores were produced with, there are no upper bounds (except setuptools, below); `uv sync` in a
+  # clone installs exactly those through uv.lock, and every result file records the versions it was computed with
   "torch>=2.6",
   "torchvision>=0.21",
   "pyiqa>=0.1.16",
   "opencv-python-headless>=4.11",
   "imageio-ffmpeg>=0.6",
-  "numpy>=1.26,<2",                 # decord's wheels are built against the numpy 1.x ABI
-  "decord",
+  "numpy>=1.26",
   "timm>=0.9",
   "einops",
   "tqdm",

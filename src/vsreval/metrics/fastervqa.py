@@ -2,7 +2,6 @@
 fragment sampling and the sigmoid rescaling of the raw prediction."""
 from __future__ import annotations
 
-import decord
 import numpy as np
 import torch
 import torch.nn as nn
@@ -10,6 +9,7 @@ import torch.nn as nn
 from .._vendor.dover.datasets import get_spatial_fragments
 from .._vendor.dover.models import SwinTransformer3D, VQAHead
 from .._vendor.fastvqa import sample_frame_indices
+from ..video import frame_count, read_frames_at
 from ..weights import ensure
 from .base import Metric, SampleData
 
@@ -43,10 +43,8 @@ class FasterVQA(Metric):
 
     @torch.no_grad()
     def __call__(self, data: SampleData) -> float:
-        decord.bridge.set_bridge("torch")
-        reader = decord.VideoReader(str(data.video))
-        idx = sample_frame_indices(len(reader), SAMPLE["clip_len"], SAMPLE["num_clips"])
-        frames = {int(i): reader[int(i)] for i in np.unique(idx)}
+        idx = sample_frame_indices(frame_count(data.video), SAMPLE["clip_len"], SAMPLE["num_clips"])
+        frames = read_frames_at(data.video, np.unique(idx))
         video = torch.stack([frames[int(i)] for i in idx], 0).permute(3, 0, 1, 2)  # (C, T, H, W)
         with torch.random.fork_rng(devices=[]):  # same crops for every model and run, global RNG untouched
             torch.manual_seed(SEED)

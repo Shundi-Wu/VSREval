@@ -85,6 +85,37 @@ def read_frames(path: Path) -> torch.Tensor:
     return torch.from_numpy(read_uint8(path)).permute(0, 3, 1, 2).float() / 255.0
 
 
+def frame_count(path: Path | str) -> int:
+    """Number of frames of a video file, as the container reports it."""
+    cap = cv2.VideoCapture(str(path))
+    n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    cap.release()
+    if n <= 0:
+        raise ValueError(f"cannot read the number of frames of {path}")
+    return n
+
+
+def read_frames_at(path: Path | str, indices) -> dict[int, torch.Tensor]:
+    """The frames `indices` of a video file as {index: (H, W, 3) uint8 RGB tensor}.  The file is decoded once from the start and only the
+    requested frames are kept, so the memory does not depend on the length of the video and no seeking is involved."""
+    wanted = {int(i) for i in indices}
+    frames: dict[int, torch.Tensor] = {}
+    cap = cv2.VideoCapture(str(path))
+    k = 0
+    while wanted and k <= max(wanted):
+        ok, frame = cap.read()
+        if not ok:
+            break
+        if k in wanted:
+            frames[k] = torch.from_numpy(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+        k += 1
+    cap.release()
+    missing = sorted(wanted - frames.keys())
+    if missing:
+        raise ValueError(f"{path}: frame {missing[0]} not found, the video has {k} frames")
+    return frames
+
+
 def align(pred: torch.Tensor, gt: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
     """Common number of frames and, when the sizes differ, a common centre crop."""
     t = min(len(pred), len(gt))
