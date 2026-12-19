@@ -7,7 +7,7 @@ name = "vsreval"
 version = "0.1.1"
 description = "Evaluation bench for video super-resolution: image metrics (via pyiqa) and the video metrics DOVER, FasterVQA and E*warp."
 readme = "README.md"
-requires-python = ">=3.10,<3.13"
+requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE", "src/vsreval/_vendor/*/LICENSE"]   # the vendored DOVER / FAST-VQA / RAFT keep their own licences
 authors = [{ name = "Shundi Wu" }]
@@ -21,11 +21,11 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Image Processing",
 ]
 dependencies = [
-  # lower bounds are the versions the scores were produced with, there are no upper bounds (except setuptools, below); `uv sync` in a
-  # clone installs exactly those through uv.lock, and every result file records the versions it was computed with
+  # lower bounds are the versions the scores were produced with, there are no upper bounds; `uv sync` in a clone installs exactly
+  # those through uv.lock, and every result file records the versions it was computed with
   "torch>=2.6",
   "torchvision>=0.21",
-  "pyiqa>=0.1.16",
+  "pyiqa>=0.1.17",
   "opencv-python-headless>=4.11",
   "imageio-ffmpeg>=0.6",
   "numpy>=1.26",
@@ -33,7 +33,6 @@ dependencies = [
   "einops",
   "tqdm",
   "imageio",
-  "setuptools<82",                  # the `clip` module pyiqa needs does `from pkg_resources import packaging`; setuptools 82 removed pkg_resources
 ]
 
 [project.urls]

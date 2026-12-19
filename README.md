@@ -29,8 +29,8 @@ uv run vsreval eval --pred results/UDM10 --gt datasets/UDM10/GT-Video --out resu
 uv tool install git+https://github.com/Shundi-Wu/VSREval
 ```
 
-If the uv cache lives on a network drive (NFS), uv can read freshly written files back empty: installs then fail or produce empty packages
-(an empty `clip` module, for instance, breaks CLIP-IQA). Point `UV_CACHE_DIR` at a local disk.
+If the uv cache lives on a network drive (NFS), uv can read freshly written files back empty: installs then fail or produce empty packages.
+Point `UV_CACHE_DIR` at a local disk.
 
 `--pred` / `--gt` are directories whose entries are video files (`.mp4 .mkv .avi .mov`) or directories of frames (`.png .jpg`), matched by
 name. If the sizes of prediction and ground truth differ, both are cropped to the common centre region.
