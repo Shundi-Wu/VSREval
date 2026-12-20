@@ -141,7 +141,7 @@ results/UDM10/                 datasets/UDM10/GT-Video/
 ```jsonc
 {
   "protocol": "vsreval-v1",
-  "versions": { "vsreval": "0.1.1", "torch": "2.8.0", "pyiqa": "0.1.17", ... },
+  "versions": { "vsreval": "0.1.2", "torch": "2.8.0", "pyiqa": "0.1.17", ... },
   "count": 10,
   "average":    { "psnr": 28.5, "ssim": 0.85, "lpips": 0.12, ... },
   "per_sample": { "archpeople": { "psnr": 27.9, "ssim": 0.84, ... }, ... },

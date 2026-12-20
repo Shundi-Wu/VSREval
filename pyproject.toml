@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vsreval"
-version = "0.1.1"
+version = "0.1.2"
 description = "Evaluation bench for video super-resolution: image metrics (via pyiqa) and the video metrics DOVER, FasterVQA and E*warp."
 readme = "README.md"
 requires-python = ">=3.10"

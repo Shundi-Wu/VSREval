@@ -1,6 +1,6 @@
 """vsreval: evaluation bench for video super-resolution."""
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 
 def evaluate(*args, **kwargs):
